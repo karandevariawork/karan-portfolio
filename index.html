@@ -6,6 +6,40 @@
 <title>Karan Devaria, marketing and creative strategy</title>
 <meta name="theme-color" content="#EFEFEF">
 <meta name="description" content="Karan Devaria is a copywriter who became a strategist, based in Mumbai. Winning pitches, campaigns, career and resume.">
+<script>
+  /* A phone with "Desktop site" switched on reports a 980px wide screen and ignores the viewport tag.
+     It would get the laptop layout, tiny. Show it the phone layout instead, enlarged to fill the screen. */
+  (function(){
+    var root = document.documentElement, NAME = 'kd-phone';
+    if (window.name === NAME && window.parent !== window){ try { Object.defineProperty(window, 'devicePixelRatio', { get:function(){ return 2; }, configurable:true }); } catch (e) {} return; }
+    if (window.parent !== window) return;
+    var box = null;
+    function posing(){
+      var w = window.innerWidth, h = window.innerHeight;
+      return (navigator.maxTouchPoints > 0 || 'ontouchstart' in window) && w > 768 && h > w && (h / w > 1.55 || Math.min(screen.width, screen.height) < 600);
+    }
+    function fit(){
+      var w = window.innerWidth, h = window.innerHeight, sw = screen.width, k = posing() ? w / (sw >= 320 && sw < 600 ? sw : 400) : 1;
+      box.style.cssText = 'position:fixed;left:0;top:0;border:0;display:block;transform-origin:0 0;width:' + w / k + 'px;height:' + h / k + 'px;transform:scale(' + k + ')';
+    }
+    function hold(){
+      box.allow = 'autoplay'; box.title = 'Karan Devaria, portfolio'; fit();
+      box.src = location.href.split(/[?#]/)[0] + '?phone' + location.hash;
+      window.addEventListener('message', function(e){ if (e.source !== box.contentWindow || !e.data || !/^#[0-9a-f]{6}$/i.test(e.data.tint)) return; root.style.background = e.data.tint; document.querySelector('meta[name=theme-color]').content = e.data.tint; });
+    }
+    function check(){
+      if (box) return fit();
+      if (!posing()) return;
+      root.style.overflow = 'hidden';
+      if (document.readyState === 'loading' && !document.body){   /* normal case: the rest of this file becomes hidden text, so nothing in it runs twice */
+        document.write('<body style="margin:0;overflow:hidden"><iframe name="kd-phone"></iframe><plaintext style="display:none">');
+        box = document.querySelector('iframe');
+      } else { document.body.innerHTML = ''; box = document.createElement('iframe'); box.name = NAME; document.body.appendChild(box); }
+      hold();
+    }
+    check(); window.addEventListener('load', check); window.addEventListener('resize', check);
+  })();
+</script>
 <style>
   *{box-sizing:border-box;} html,body{margin:0; padding:0;}
   /* loading page: small on purpose, so it paints before the rest of the file arrives */
@@ -364,6 +398,26 @@
   }
   @media (max-height:700px) and (min-width:769px){
     .poke{display:none;} .beat h1{font-size:clamp(2.9rem,9.6svh,5.4rem);} .beat .who{margin-top:20px !important;} .beat .acts{margin-top:22px !important;}}
+  /* opening screen when the window is taller than it is wide: phones and upright tablets */
+  @media (max-width:768px), (max-width:1100px) and (orientation:portrait){
+    .stage{height:195vh; height:195svh;}
+    .beat{inset:auto 0 0; width:auto; padding:0 var(--gut) 22px; justify-content:flex-end;}
+    .beat h1{font-size:clamp(2.5rem,12vw,4.2rem);}
+    .beat .who{margin-top:12px !important; font-size:17px; line-height:1.4;}
+    .beat .acts{margin-top:18px !important; gap:10px;}
+    .pro-shell .beat .go{min-height:50px; padding:0 20px;}
+    .poke{display:none;}
+    .trio{position:absolute; inset:76px 0 24px; display:grid; grid-template-rows:repeat(3,minmax(0,1fr)); opacity:0; visibility:hidden; transition:opacity .3s,visibility .3s; pointer-events:none;}
+    .trio.on{opacity:1; visibility:visible; transition:opacity .5s .2s,visibility .5s .2s;}
+    .pro-shell .trio p{display:flex; align-items:center; padding:0 var(--gut) 0 58%; font-size:clamp(17px,4.7vw,20px); line-height:1.24; font-weight:600; letter-spacing:-.01em;}
+    .trio p + p{border-top:1px solid var(--rule);}
+  }
+  @media (min-width:769px) and (max-width:1100px) and (orientation:portrait){
+    .beat{padding-bottom:56px;}
+    .beat h1{font-size:9.4vw; max-width:none;}
+    .beat .who{font-size:21px; margin-top:18px !important;} .beat .acts{margin-top:26px !important;}
+    .pro-shell .trio p{font-size:clamp(26px,3.7vw,36px); padding-right:9vw;}
+  }
   /* ===================== PHONES ===================== */
   @media (max-width:768px){
     .logos div{zoom:.8;}
@@ -377,18 +431,6 @@
     .bar nav a{padding:11px 0;} .bar nav a[aria-current]::before{left:auto; right:0; width:10px; height:10px; margin-top:-5px;}
     .menu-open,.menu-open body{overflow:hidden !important;}
     .pro-shell .phone{display:inline-flex;}
-
-    .stage{height:195vh; height:195svh;}
-    .beat{inset:auto 0 0; width:auto; padding:0 var(--gut) 22px; justify-content:flex-end;}
-    .beat h1{font-size:clamp(2.5rem,12vw,4.2rem);}
-    .beat .who{margin-top:12px !important; font-size:17px; line-height:1.4;}
-    .beat .acts{margin-top:18px !important; gap:10px;}
-    .pro-shell .beat .go{min-height:50px; padding:0 20px;}
-    .poke{display:none;}
-    .trio{position:absolute; inset:76px 0 24px; display:grid; grid-template-rows:repeat(3,minmax(0,1fr)); opacity:0; visibility:hidden; transition:opacity .3s,visibility .3s; pointer-events:none;}
-    .trio.on{opacity:1; visibility:visible; transition:opacity .5s .2s,visibility .5s .2s;}
-    .pro-shell .trio p{display:flex; align-items:center; padding:0 var(--gut) 0 58%; font-size:clamp(17px,4.7vw,20px); line-height:1.24; font-weight:600; letter-spacing:-.01em;}
-    .trio p + p{border-top:1px solid var(--rule);}
 
     .about .wrap{grid-template-columns:minmax(0,1fr); gap:0;}
     .about .txt{padding-bottom:8px;}
@@ -627,7 +669,7 @@
     proDark = !!on;
     document.documentElement.classList.toggle('pro-dark', proDark);
     proThemeBtn.setAttribute('aria-checked', proDark);
-    var tint = document.querySelector('meta[name=theme-color]'); if (tint && document.documentElement.classList.contains('boring-mode')) tint.content = proDark ? '#000000' : '#EFEFEF';
+    var tint = document.querySelector('meta[name=theme-color]'); if (tint && document.documentElement.classList.contains('boring-mode')) { tint.content = proDark ? '#000000' : '#EFEFEF'; if (window.name === 'kd-phone') window.parent.postMessage({ tint:tint.content }, '*'); }
     document.dispatchEvent(new Event('themechange'));
   }
   (function(){
@@ -788,7 +830,7 @@
     function layHero(fresh, ease){
       hero.size();
       hero.cool = proDark ? '#fff' : '#000';
-      var W = hero.w, H = hero.h, small = W <= 768, ph, box, area, step;
+      var W = hero.w, H = hero.h, small = window.matchMedia('(max-width:768px), (max-width:1100px) and (orientation:portrait)').matches, ph, box, area, step;
       if (small){
         ph = Math.min(H * 0.56, Math.max(H * 0.34, H - 372)); box = { w: ph * 520/613, h: ph }; box.x = (W - box.w) / 2; box.y = 40;
         area = { x: W * 0.06, y: H * 0.2, w: W * 0.88, h: H * 0.44 };
