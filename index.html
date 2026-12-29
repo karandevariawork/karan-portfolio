@@ -14,13 +14,16 @@
     if (window.name === NAME && window.parent !== window){ try { Object.defineProperty(window, 'devicePixelRatio', { get:function(){ return 2; }, configurable:true }); } catch (e) {} return; }
     if (window.parent !== window) return;
     var box = null;
+    function wide(){ return root.clientWidth || window.innerWidth; }   /* Brave can blur innerWidth by a few pixels */
     function posing(){
-      var w = window.innerWidth, h = window.innerHeight;
-      return (navigator.maxTouchPoints > 0 || 'ontouchstart' in window) && w > 768 && h > w && (h / w > 1.55 || Math.min(screen.width, screen.height) < 600);
+      var w = wide(), h = window.innerHeight, touch = navigator.maxTouchPoints > 0 || 'ontouchstart' in window || matchMedia('(any-pointer:coarse)').matches;
+      if (w <= 768 || h <= w) return false;
+      if (Math.abs(w - 980) < 12 && h / w > 1.4) return true;          /* 980 is the width browsers fall back to */
+      return touch && (h / w > 1.55 || Math.min(screen.width, screen.height) < 600);
     }
     function fit(){
-      var w = window.innerWidth, h = window.innerHeight, sw = screen.width, k = posing() ? w / (sw >= 320 && sw < 600 ? sw : 400) : 1;
-      box.style.cssText = 'position:fixed;left:0;top:0;border:0;display:block;transform-origin:0 0;width:' + w / k + 'px;height:' + h / k + 'px;transform:scale(' + k + ')';
+      var w = wide(), h = window.innerHeight, sw = screen.width, k = posing() ? w / (sw >= 320 && sw < 600 ? sw : 400) : 1;
+      box.style.cssText = 'position:fixed;left:0;top:0;border:0;display:block;max-width:none;max-height:none;transform-origin:0 0;width:' + w / k + 'px;height:' + h / k + 'px;transform:scale(' + k + ')';
     }
     function hold(){
       box.allow = 'autoplay'; box.title = 'Karan Devaria, portfolio'; fit();
@@ -37,11 +40,18 @@
       } else { document.body.innerHTML = ''; box = document.createElement('iframe'); box.name = NAME; document.body.appendChild(box); }
       hold();
     }
+    /* add ?check to the address to see what this browser reports */
+    function report(){
+      var p = document.createElement('pre'), v = window.visualViewport || {};
+      p.textContent = ['Portfolio file 6', 'layout: ' + (box ? 'phone, enlarged' : 'as the browser asked'), 'page: ' + root.clientWidth + ' x ' + window.innerHeight, 'window: ' + window.innerWidth, 'screen: ' + screen.width + ' x ' + screen.height, 'pixels: ' + (+window.devicePixelRatio).toFixed(2), 'zoom: ' + (+v.scale || 1).toFixed(2), 'touch: ' + navigator.maxTouchPoints + ' ' + ('ontouchstart' in window), 'inside: ' + (box ? box.clientWidth + ' x ' + box.clientHeight : '-')].join('\n');
+      p.style.cssText = 'position:fixed;z-index:99999;left:4vw;top:12vh;margin:0;padding:4vw;background:#fff;color:#000;border:2px solid #D71921;font:600 4.4vw/1.5 monospace'; document.body.appendChild(p);
+    }
+    if (/[?&]check\b/.test(location.search)) window.addEventListener('load', function(){ setTimeout(report, 600); });
     check(); window.addEventListener('load', check); window.addEventListener('resize', check);
   })();
 </script>
 <style>
-  *{box-sizing:border-box;} html,body{margin:0; padding:0;}
+  *{box-sizing:border-box;} html,body{margin:0; padding:0;} html{-webkit-text-size-adjust:100%; text-size-adjust:100%;}
   /* loading page: small on purpose, so it paints before the rest of the file arrives */
   .loader{position:fixed; inset:0; z-index:5000; overflow:hidden; background:#EFEFEF; color:#000; font-family:'KD Sans','Helvetica Neue',Helvetica,Arial,sans-serif; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; transition:clip-path .7s cubic-bezier(.7,0,.2,1); clip-path:inset(0);}
   .pro-dark .loader{background:#000; color:#fff;}
@@ -49,12 +59,15 @@
   .loader canvas{position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none; cursor:pointer;}
   .loader p{position:absolute; margin:0; left:clamp(20px,5vw,72px); pointer-events:none;}
   .loader .t{top:clamp(20px,5vh,48px); font-size:clamp(30px,4.6vw,60px); line-height:1; font-weight:720; font-stretch:112%; letter-spacing:-.034em;}
-  .loader .n{bottom:clamp(22px,5vh,46px); font-size:17px; line-height:1.4; max-width:20em;}
-  .loader button{position:absolute; right:clamp(20px,5vw,72px); bottom:clamp(20px,4.6vh,42px); min-height:46px; padding:0 22px; border:0; border-radius:99px; font:600 16px/1 inherit; font-family:inherit; cursor:pointer; background:transparent; color:inherit; box-shadow:inset 0 0 0 1.5px currentColor;}
-  .loader.ready button{background:#D71921; color:#fff; box-shadow:none;}
+  .loader .n{bottom:clamp(22px,5vh,46px); font-size:17px; line-height:1.4; max-width:min(17em,calc(50vw - 230px));}
+  .loader button{position:absolute; left:50%; bottom:clamp(14px,4.4vh,40px); transform:translateX(-50%); min-width:320px; height:clamp(56px,10.5vh,72px); padding:0 34px; border:0; border-radius:99px; overflow:hidden; font-family:inherit; font-size:22px; font-weight:680; letter-spacing:-.015em; white-space:nowrap; cursor:pointer; background:#D71921; color:#fff;}
+  .loader button::before{content:''; position:absolute; inset:0; background:#8F0D13; transform:scaleX(var(--p,0)); transform-origin:0 50%; transition:transform .12s linear;}
+  .loader button span{position:relative;}
+  .loader.tall button{bottom:76px; bottom:calc(68px + env(safe-area-inset-bottom)); width:min(calc(100% - 40px),440px); min-width:0; height:68px;}
+  .loader.tall .n{left:20px; right:20px; bottom:calc(16px + env(safe-area-inset-bottom)); max-width:none; min-height:2.8em; display:flex; align-items:center; justify-content:center; text-align:center;}
   .loader button:focus-visible{outline:3px solid #8A8A8A; outline-offset:3px;}
   html.loading,html.loading body{overflow:hidden !important;}
-  @media (max-width:768px){.loader .t{font-size:27px;} .loader .n{max-width:11.5em; font-size:16px;}}
+  @media (max-width:950px){.loader .t{font-size:27px;} .loader .n{font-size:16px;}}
   @media (prefers-reduced-motion:reduce){.loader{transition:none;}}
 </style>
 <noscript><style>.loader{display:none;}</style></noscript>
@@ -64,7 +77,7 @@
   <canvas aria-hidden="true"></canvas>
   <p class="t">Tuning up</p>
   <p class="n">Strum while you wait.</p>
-  <button type="button">Skip</button>
+  <button type="button"><span>Open the portfolio</span></button>
 </div>
 <script>
   /* =====================================================================
@@ -75,21 +88,20 @@
      ===================================================================== */
   window.siteLoader = (function(){
     var EXTRA_FILES = [];
-    var SHORTEST = 1600;   /* first visit: long enough to notice the guitar (ms) */
-    var IDLE = 5000;       /* someone is playing: open this long after the last note (ms) */
+    var IDLE = 3000;       /* open by itself after this long without a note (ms) */
 
     var root = document.documentElement, el = document.getElementById('loader'), cv = el.querySelector('canvas'), cx = cv.getContext('2d');
     var btn = el.querySelector('button'), note = el.querySelector('.n'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     var dark = false, seen = false; try { var s0 = localStorage.getItem('karanTheme'); dark = s0 ? s0 === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; seen = !!sessionStorage.getItem('karanSeen'); } catch (e) {}
     root.classList.toggle('pro-dark', dark); root.classList.add('loading');
 
-    var W, H, tall, gap, len, neck, bridge, dots = [], strings = [], born = performance.now(), on = 0, ready = false, played = 0, lastNote = 0, gone = false, whenOpen = null;
-    var CHORDS = [['Em',[82.4,123.5,164.8,196,246.9,329.6]],['C',[98,130.8,164.8,196,261.6,329.6]],['G',[98,123.5,146.8,196,246.9,392]],['D',[92.5,110,146.8,220,293.7,370]]], chord = 0, crossed = {}, strums = 0;
+    var W, H, tall, gap, len, neck, bridge, dots = [], strings = [], mid = 0, readyAt = 0, tap = matchMedia('(hover:none)').matches ? 'Tap' : 'Click', on = 0, ready = false, played = 0, lastNote = 0, gone = false, whenOpen = null;
+    var CHORDS = [['Em',[82.4,123.5,164.8,196,246.9,329.6]],['C',[98,130.8,164.8,196,261.6,329.6]],['G',[98,123.5,146.8,196,246.9,392]],['D',[92.5,110,146.8,220,293.7,370]]], chord = 0, crossed = {};
 
     /* u runs along the strings, v runs across them. On a phone the guitar stands upright. */
-    function place(u, v){ return tall ? [W * .59 - v, u] : [u, H * .5 + v]; }
+    function place(u, v){ return tall ? [W * .59 - v, u] : [u, mid + v]; }
     function shape(g){
-      var s = gap, N = neck, m = tall ? [0,1,-1,0,W * .59,0] : [1,0,0,1,0,H * .5];
+      var s = gap, N = neck, m = tall ? [0,1,-1,0,W * .59,0] : [1,0,0,1,0,mid];
       function P(){ g.setTransform.apply(g, m); }
       P(); g.fillStyle = '#f00'; g.beginPath();
       g.moveTo(N + s, -3.2 * s); g.bezierCurveTo(N - .5 * s, -3.4 * s, N - 1.6 * s, -4.4 * s, N - 2.8 * s, -5.9 * s); g.bezierCurveTo(N - 2.2 * s, -7.6 * s, N + 1.5 * s, -7.4 * s, N + 5 * s, -6 * s);
@@ -104,7 +116,7 @@
     }
     function lay(){
       var d = Math.min(2, window.devicePixelRatio || 1); W = el.clientWidth; H = el.clientHeight; tall = W < H * .9; cv.width = W * d; cv.height = H * d; cx.setTransform(d,0,0,d,0,0);
-      len = tall ? H : W; gap = tall ? Math.min(W / 21, H / 38) : Math.min(H / 21, W / 40); neck = tall ? H * .4 : W * .42; bridge = neck + 11.2 * gap;
+      len = tall ? H : W; gap = tall ? Math.min(W / 21, H / 38) : Math.min(H / 22.5, W / 40); neck = tall ? Math.min(H * .4, H - 158 - 19 * gap) : W * .42; mid = H * .45; el.classList.toggle('tall', tall); /* leaves room for the button under the guitar */ bridge = neck + 11.2 * gap;
       var c = document.createElement('canvas'); c.width = W; c.height = H; var g = c.getContext('2d', { willReadFrequently:true }); shape(g);
       var a = g.getImageData(0, 0, W, H).data, st = tall ? Math.max(5, W / 62) : Math.max(6.5, H / 84); dots = [];
       for (var y = st / 2; y < H; y += st) for (var x = st / 2; x < W; x += st){ var o = ((y | 0) * W + (x | 0)) * 4; if (a[o + 3] < 128) continue; var k = a[o] > 128 ? 'r' : a[o+2] > 128 ? 'b' : a[o+1] > 128 ? 'k' : 0; if (k) dots.push(x, y, st * (k === 'k' ? .4 : .46), k); }
@@ -129,20 +141,20 @@
     function ring(f){ if (!ac || ac.state !== 'running') return; var sr = ac.sampleRate, n = sr * 2.4 | 0, N = Math.round(sr / f), b = ac.createBuffer(1, n, sr), d = b.getChannelData(0), i; for (i = 0; i < N; i++) d[i] = Math.random() * 2 - 1; for (i = N; i < n; i++) d[i] = (d[i-N] + d[i-N+1]) * .4985; var s = ac.createBufferSource(), g = ac.createGain(), l = ac.createBiquadFilter(); s.buffer = b; l.type = 'lowpass'; l.frequency.value = 3200; g.gain.value = .17; s.connect(l); l.connect(g); g.connect(ac.destination); s.start(); }
     function pluck(i, u, force){
       var s = strings[i]; if (!s || s.grow < 1) return; s.amp = calm ? 0 : Math.min(gap * .48, 3 + force * .4); s.t = 0; s.at = Math.max(.08, Math.min(.95, u / bridge)); ring(CHORDS[chord][1][i]); lastNote = performance.now(); wake();
-      crossed[i] = lastNote; var fresh = 0; for (var k in crossed) if (lastNote - crossed[k] < 900) fresh++; if (fresh >= 6){ crossed = {}; chord = (chord + 1) % 4; strums++; if (strums > 1) played = 1; say(); }
+      crossed[i] = lastNote; var fresh = 0; for (var k in crossed) if (lastNote - crossed[k] < 900) fresh++; if (fresh >= 6){ crossed = {}; chord = (chord + 1) % 4; say(); }
     }
-    var prev = null; function uv(e){ var r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; return tall ? [y, W * .59 - x] : [x, y - H * .5]; }
+    var prev = null; function uv(e){ var r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; return tall ? [y, W * .59 - x] : [x, y - mid]; }
     cv.addEventListener('pointerdown', function(e){ audio(); played = 1; var p = uv(e); prev = p; strings.forEach(function(s, i){ if (Math.abs(s.v - p[1]) < gap * .5) pluck(i, p[0], 14); }); say(); });
     addEventListener('pointerup', audio); 
-    cv.addEventListener('pointermove', function(e){ var p = uv(e); if (prev && p[0] < bridge) strings.forEach(function(s, i){ if ((prev[1] - s.v) * (p[1] - s.v) < 0) pluck(i, p[0], Math.abs(p[1] - prev[1])); }); prev = p; }, { passive:true });
+    cv.addEventListener('pointermove', function(e){ var p = uv(e); if (prev && p[0] < bridge) strings.forEach(function(s, i){ if ((prev[1] - s.v) * (p[1] - s.v) < 0) played = 1, pluck(i, p[0], Math.abs(p[1] - prev[1])); }); prev = p; }, { passive:true });
     cv.addEventListener('pointerleave', function(){ prev = null; });
     addEventListener('keydown', function(e){ if (gone) return; if ('123456'.indexOf(e.key) >= 0 && e.key){ audio(); played = 1; pluck(+e.key - 1, bridge * .7, 16); say(); } if (e.key === 'Escape') open(); });
 
     /* ---------- progress ---------- */
     function say(){
       if (!ready) note.textContent = on + ' of 6 strings on. Strum while you wait.';
-      else note.textContent = !ac || ac.state !== 'running' ? 'All tuned. Click a string for sound.' : 'Playing ' + CHORDS[chord][0] + '. Every full strum changes the chord.';
-      el.setAttribute('aria-valuenow', on); btn.textContent = ready ? 'Open the portfolio' : 'Skip';
+      else note.textContent = !played ? tap + ' a string to play, or wait and it opens.' : !ac || ac.state !== 'running' ? tap + ' a string for sound.' : 'Playing ' + CHORDS[chord][0] + '. Every full strum changes the chord.';
+      el.setAttribute('aria-valuenow', on);
     }
     function string(){ on = Math.min(6, on + 1); say(); wake(); }
     function pic(sel){ return dom.then(function(){ return Promise.all([].map.call(document.querySelectorAll(sel), function(i){ return i.decode ? i.decode().catch(function(){}) : 0; })); }); }
@@ -158,7 +170,10 @@
     ];
     var chain = Promise.resolve(); /* strings go on one after another, never faster than you can see */
     jobs.forEach(function(j){ chain = chain.then(function(){ return j; }).then(function(){ string(); return new Promise(function(r){ setTimeout(r, seen || calm ? 0 : 130); }); }); });
-    chain.then(function(){ ready = true; el.classList.add('ready'); say(); (function wait(){ if (gone) return; var now = performance.now(), hold = played ? now - lastNote < IDLE : !seen && now - born < SHORTEST; if (hold) setTimeout(wait, 120); else open(); })(); });
+    chain.then(function(){
+      ready = true; readyAt = performance.now(); el.classList.add('ready'); say();
+      (function wait(){ if (gone) return; var p = (performance.now() - Math.max(readyAt, lastNote)) / IDLE; btn.style.setProperty('--p', Math.min(1, p)); if (p < 1) setTimeout(wait, 100); else open(); })(); /* the button fills up as the three seconds pass */
+    });
 
     function open(){ if (gone) return; dom.then(function(){ if (gone) return; gone = true; try { sessionStorage.setItem('karanSeen', '1'); } catch (e) {} root.classList.remove('loading'); el.classList.add('gone'); if (whenOpen) whenOpen(); setTimeout(function(){ el.remove(); if (ac) setTimeout(function(){ ac.close(); }, 2500); }, 800); }); }
     btn.addEventListener('click', open);
