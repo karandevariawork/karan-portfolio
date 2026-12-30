@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" class="boring-mode">
+<html lang="en" class="boring-mode pro-dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Karan Devaria, marketing and creative strategy</title>
-<meta name="theme-color" content="#EFEFEF">
+<meta name="theme-color" content="#000000">
 <meta name="description" content="Karan Devaria is a copywriter who became a strategist, based in Mumbai. Winning pitches, campaigns, career and resume.">
 <script>
   /* A phone with "Desktop site" switched on reports a 980px wide screen and ignores the viewport tag.
@@ -33,7 +33,7 @@
     function check(){
       if (box) return fit();
       if (!posing()) return;
-      root.style.overflow = 'hidden';
+      root.style.overflow = 'hidden'; root.style.background = '#000';
       if (document.readyState === 'loading' && !document.body){   /* normal case: the rest of this file becomes hidden text, so nothing in it runs twice */
         document.write('<body style="margin:0;overflow:hidden"><iframe name="kd-phone"></iframe><plaintext style="display:none">');
         box = document.querySelector('iframe');
@@ -43,7 +43,7 @@
     /* add ?check to the address to see what this browser reports */
     function report(){
       var p = document.createElement('pre'), v = window.visualViewport || {};
-      p.textContent = ['Portfolio file 6', 'layout: ' + (box ? 'phone, enlarged' : 'as the browser asked'), 'page: ' + root.clientWidth + ' x ' + window.innerHeight, 'window: ' + window.innerWidth, 'screen: ' + screen.width + ' x ' + screen.height, 'pixels: ' + (+window.devicePixelRatio).toFixed(2), 'zoom: ' + (+v.scale || 1).toFixed(2), 'touch: ' + navigator.maxTouchPoints + ' ' + ('ontouchstart' in window), 'inside: ' + (box ? box.clientWidth + ' x ' + box.clientHeight : '-')].join('\n');
+      p.textContent = ['Portfolio file 12', 'layout: ' + (box ? 'phone, enlarged' : 'as the browser asked'), 'page: ' + root.clientWidth + ' x ' + window.innerHeight, 'window: ' + window.innerWidth, 'screen: ' + screen.width + ' x ' + screen.height, 'pixels: ' + (+window.devicePixelRatio).toFixed(2), 'zoom: ' + (+v.scale || 1).toFixed(2), 'touch: ' + navigator.maxTouchPoints + ' ' + ('ontouchstart' in window), 'inside: ' + (box ? box.clientWidth + ' x ' + box.clientHeight : '-')].join('\n');
       p.style.cssText = 'position:fixed;z-index:99999;left:4vw;top:12vh;margin:0;padding:4vw;background:#fff;color:#000;border:2px solid #D71921;font:600 4.4vw/1.5 monospace'; document.body.appendChild(p);
     }
     if (/[?&]check\b/.test(location.search)) window.addEventListener('load', function(){ setTimeout(report, 600); });
@@ -53,7 +53,7 @@
 <style>
   *{box-sizing:border-box;} html,body{margin:0; padding:0;} html{-webkit-text-size-adjust:100%; text-size-adjust:100%;}
   /* loading page: small on purpose, so it paints before the rest of the file arrives */
-  .loader{position:fixed; inset:0; z-index:5000; overflow:hidden; background:#EFEFEF; color:#000; font-family:'KD Sans','Helvetica Neue',Helvetica,Arial,sans-serif; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; transition:clip-path .7s cubic-bezier(.7,0,.2,1); clip-path:inset(0);}
+  .loader{position:fixed; inset:0; z-index:5000; overflow:hidden; background:#fff; color:#000; font-family:'KD Sans','Helvetica Neue',Helvetica,Arial,sans-serif; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; transition:clip-path .7s cubic-bezier(.7,0,.2,1); clip-path:inset(0);}
   .pro-dark .loader{background:#000; color:#fff;}
   .loader.gone{clip-path:inset(0 0 100%); pointer-events:none;}
   .loader canvas{position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none; cursor:pointer;}
@@ -92,7 +92,7 @@
 
     var root = document.documentElement, el = document.getElementById('loader'), cv = el.querySelector('canvas'), cx = cv.getContext('2d');
     var btn = el.querySelector('button'), note = el.querySelector('.n'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var dark = false, seen = false; try { var s0 = localStorage.getItem('karanTheme'); dark = s0 ? s0 === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; seen = !!sessionStorage.getItem('karanSeen'); } catch (e) {}
+    var dark = true, seen = false; try { dark = localStorage.getItem('karanTheme') !== 'light'; seen = !!sessionStorage.getItem('karanSeen'); } catch (e) {}
     root.classList.toggle('pro-dark', dark); root.classList.add('loading');
 
     var W, H, tall, gap, len, neck, bridge, dots = [], strings = [], mid = 0, readyAt = 0, tap = matchMedia('(hover:none)').matches ? 'Tap' : 'Click', on = 0, ready = false, played = 0, lastNote = 0, gone = false, whenOpen = null;
@@ -125,9 +125,9 @@
     }
 
     function draw(){
-      var ink = dark ? '#fff' : '#000', paper = dark ? '#000' : '#EFEFEF', shakeAll = 0; strings.forEach(function(s){ shakeAll = Math.max(shakeAll, s.amp); });
+      var ink = dark ? '#fff' : '#000', paper = dark ? '#000' : '#fff', shakeAll = 0; strings.forEach(function(s){ shakeAll = Math.max(shakeAll, s.amp); });
       cx.clearRect(0, 0, W, H);
-      ['r','k','b'].forEach(function(k){ cx.fillStyle = k === 'k' ? ink : '#D71921'; cx.beginPath(); for (var i = 0; i < dots.length; i += 4){ if (dots[i+3] !== k) continue; var r = dots[i+2]; if (shakeAll > .4 && k === 'r') r *= 1 - .3 * Math.min(1, shakeAll / 9) * (.5 + .5 * Math.sin(dots[i] * .05 + dots[i+1] * .04 - performance.now() * .02)); cx.moveTo(dots[i] + r, dots[i+1]); cx.arc(dots[i], dots[i+1], r, 0, 6.2832); } cx.fill(); });
+      ['r','k','b'].forEach(function(k){ cx.fillStyle = k === 'k' ? ink : dark ? '#D71921' : '#E8180F'; cx.beginPath(); for (var i = 0; i < dots.length; i += 4){ if (dots[i+3] !== k) continue; var r = dots[i+2]; if (shakeAll > .4 && k === 'r') r *= 1 - .3 * Math.min(1, shakeAll / 9) * (.5 + .5 * Math.sin(dots[i] * .05 + dots[i+1] * .04 - performance.now() * .02)); cx.moveTo(dots[i] + r, dots[i+1]); cx.arc(dots[i], dots[i+1], r, 0, 6.2832); } cx.fill(); });
       strings.forEach(function(s, i){
         if (s.grow <= 0) return; var end = bridge * s.grow, off = Math.sin(s.t * (1.1 + i * .16)) * s.amp, a = place(0, s.v), b = place(end, s.v), m = place(end * s.at, s.v + off * 2);
         for (var p = 0; p < 2; p++){ cx.beginPath(); cx.moveTo(a[0], a[1]); cx.quadraticCurveTo(m[0], m[1], b[0], b[1]); cx.lineWidth = p ? 3.2 - i * .36 : 7.5 - i * .3; cx.strokeStyle = p ? ink : paper; cx.stroke(); }
@@ -334,6 +334,7 @@
   }
   .tile:nth-child(4n+2),.tile:nth-child(4n+3){grid-column:span 5;}
   .tile canvas,.shot canvas{position:absolute; inset:0; width:100%; height:100%; touch-action:pan-y;}
+  .shot canvas{touch-action:pan-x pan-y;} /* the campaign cards must swipe sideways too */
   .tile .cap{position:absolute; inset:clamp(20px,3.4svh,34px) 44% auto clamp(22px,2.4vw,36px); pointer-events:none;}
   .tile h3{font-size:17px; font-weight:650;}
   .tile .cap p{font-size:clamp(1.5rem,2.15vw,2rem); line-height:1.08; font-weight:660; letter-spacing:-.026em; margin-top:6px; max-width:12em; text-wrap:balance;}
@@ -413,6 +414,36 @@
   }
   @media (max-height:700px) and (min-width:769px){
     .poke{display:none;} .beat h1{font-size:clamp(2.9rem,9.6svh,5.4rem);} .beat .who{margin-top:20px !important;} .beat .acts{margin-top:22px !important;}}
+  /* ===================== WHITE THEME: white and black, with red as the only accent ===================== */
+  html:not(.pro-dark){--hot:#E8180F; --paper:#fff; --card:#F3F3F3; --rule:#D4D4D4; --quiet:#595959; --off:rgba(0,0,0,.1);}
+  html:not(.pro-dark) .beat .go:not(.line){--b:var(--hot); --c:#fff; --bh:#000; --ch:#fff;}
+  /* the glasses: they drop onto the nose once the face is there, and lift off when the numbers come */
+  .specs{position:absolute; overflow:visible; pointer-events:none; fill:none; stroke:var(--hot); stroke-linecap:round; stroke-linejoin:round; opacity:0; transform:translateY(-13%) rotate(-9deg); transform-origin:48% 41%; transition:transform .28s ease-in,opacity .16s .1s;}
+  html:not(.pro-dark) .specs.worn{opacity:1; transform:none; transition:transform .62s cubic-bezier(.3,1.5,.5,1) .12s,opacity .12s .12s;}
+  html:not(.pro-dark) .job summary::after{color:var(--hot);}
+  html:not(.pro-dark) .pro-shell .names button.pick{color:var(--hot);}
+  html:not(.pro-dark) .about{background:var(--paper);}
+  /* cards, in order: grey, red, grey, black  |  grey, black, red, grey, black */
+  html:not(.pro-dark) .tile:nth-child(1),html:not(.pro-dark) .shot:nth-child(1),html:not(.pro-dark) .shot:nth-child(4){--bg:var(--card); --fg:#000; --art:#E8180F;}
+  html:not(.pro-dark) .tile:nth-child(3){--bg:var(--card); --fg:#000; --art:#000;}
+  html:not(.pro-dark) .tile:nth-child(4),html:not(.pro-dark) .shot:nth-child(5){--bg:#000; --fg:#fff; --art:#FF3B30;}
+  html:not(.pro-dark) .shot:nth-child(2){--bg:#000; --fg:#fff; --art:#fff;}
+  html:not(.pro-dark) .pro-shell .arrows button{background:var(--card);}
+
+  /* ---------- small touches: press, and roles that slide open ---------- */
+  .tile,.shot{transition:transform .25s;}
+  .pro-shell .go:active,.tile:active,.shot:active{transform:scale(.98);}
+  html{interpolate-size:allow-keywords;}
+  .job::details-content{height:0; overflow:clip; transition:height .28s ease-out,content-visibility .28s allow-discrete;}
+  .job[open]::details-content{height:auto;}
+
+  /* ---------- the cursor is a guitar pick: red, and white over anything you can click ---------- */
+  @media (hover:hover) and (pointer:fine){
+    html.boring-mode,html.boring-mode .loader{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34'%3E%3Cg transform='rotate(-42 3 3)'%3E%3Cpath d='M3 3C5.6 3 13.5 17 13.5 23.2C13.5 28.4 9.4 30.6 3 30.6C-3.4 30.6-7.5 28.4-7.5 23.2C-7.5 17 .4 3 3 3Z' fill='%23D71921' stroke='%23000' stroke-width='3.4' stroke-linejoin='round'/%3E%3Cpath d='M3 3C5.6 3 13.5 17 13.5 23.2C13.5 28.4 9.4 30.6 3 30.6C-3.4 30.6-7.5 28.4-7.5 23.2C-7.5 17 .4 3 3 3Z' fill='%23D71921' stroke='%23fff' stroke-width='1.7' stroke-linejoin='round'/%3E%3C/g%3E%3C/svg%3E") 3 3,auto;}
+    html.boring-mode :is(a,button,summary,.loader canvas,.hire svg.strings),html.boring-mode :is(a,button,summary) *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34'%3E%3Cg transform='rotate(-42 3 3)'%3E%3Cpath d='M3 3C5.6 3 13.5 17 13.5 23.2C13.5 28.4 9.4 30.6 3 30.6C-3.4 30.6-7.5 28.4-7.5 23.2C-7.5 17 .4 3 3 3Z' fill='%23FFFFFF' stroke='%23000' stroke-width='3.4' stroke-linejoin='round'/%3E%3Cpath d='M3 3C5.6 3 13.5 17 13.5 23.2C13.5 28.4 9.4 30.6 3 30.6C-3.4 30.6-7.5 28.4-7.5 23.2C-7.5 17 .4 3 3 3Z' fill='%23FFFFFF' stroke='%23fff' stroke-width='1.7' stroke-linejoin='round'/%3E%3C/g%3E%3C/svg%3E") 3 3,pointer !important;}
+    html.boring-mode button:disabled{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34'%3E%3Cg transform='rotate(-42 3 3)'%3E%3Cpath d='M3 3C5.6 3 13.5 17 13.5 23.2C13.5 28.4 9.4 30.6 3 30.6C-3.4 30.6-7.5 28.4-7.5 23.2C-7.5 17 .4 3 3 3Z' fill='%23D71921' stroke='%23000' stroke-width='3.4' stroke-linejoin='round'/%3E%3Cpath d='M3 3C5.6 3 13.5 17 13.5 23.2C13.5 28.4 9.4 30.6 3 30.6C-3.4 30.6-7.5 28.4-7.5 23.2C-7.5 17 .4 3 3 3Z' fill='%23D71921' stroke='%23fff' stroke-width='1.7' stroke-linejoin='round'/%3E%3C/g%3E%3C/svg%3E") 3 3,default !important;}
+  }
+
   /* opening screen when the window is taller than it is wide: phones and upright tablets */
   @media (max-width:768px), (max-width:1100px) and (orientation:portrait){
     .stage{height:195vh; height:195svh;}
@@ -535,6 +566,7 @@
     <section class="stage" id="pro-overview" aria-label="Introduction">
       <div class="pin">
         <canvas id="seedStage" role="img" aria-label="Portrait of Karan Devaria drawn in mustard seeds"></canvas>
+        <svg class="specs" viewBox="0 0 520 613" aria-hidden="true"><path d="M166 254C167.2 251.2 170.8 251.8 174 251C177.2 250.2 180.7 249.6 185 249C189.3 248.4 194.7 247.7 200 247.6C205.3 247.5 211.8 248.0 217 248.6C222.2 249.2 227.5 249.9 231 251C234.5 252.1 237.0 252.5 238 255C239.0 257.5 237.8 261.8 237 266C236.2 270.2 234.8 276.1 233 280C231.2 283.9 228.8 287.3 226 289.5C223.2 291.7 220.0 292.5 216 293.4C212.0 294.3 206.7 294.9 202 295C197.3 295.1 192.2 294.5 188 293.8C183.8 293.1 180.1 293.1 177 291C173.9 288.9 171.2 284.8 169.5 281C167.8 277.2 167.2 272.5 166.6 268C166.0 263.5 164.8 256.8 166 254ZM260 254C261.3 250.4 266.0 250.0 270 248.4C274.0 246.8 279.0 245.2 284 244.4C289.0 243.6 294.7 243.4 300 243.4C305.3 243.4 311.3 244.1 316 244.6C320.7 245.1 325.1 245.6 328 246.6C330.9 247.6 332.6 247.8 333.4 250.5C334.2 253.2 333.6 258.4 333 263C332.4 267.6 331.5 274.1 330 278C328.5 281.9 326.7 284.3 324 286.4C321.3 288.5 318.0 289.6 314 290.6C310.0 291.6 304.3 292.3 300 292.6C295.7 292.9 292.0 293.0 288 292.6C284.0 292.2 279.4 291.6 276 290C272.6 288.4 269.8 286.3 267.5 283C265.2 279.7 263.6 274.8 262.4 270C261.1 265.2 258.7 257.6 260 254Z" stroke-width="3.8"/><path d="M166.6 255C167.8 254.3 170.9 252.0 174 251C177.1 250.0 180.7 249.6 185 249C189.3 248.4 194.7 247.7 200 247.6C205.3 247.5 211.8 248.0 217 248.6C222.2 249.2 227.5 250.0 231 251C234.5 252.0 236.8 253.8 238 254.4M260.4 253.6C262.0 252.7 266.1 249.9 270 248.4C273.9 246.9 279.0 245.2 284 244.4C289.0 243.6 294.7 243.4 300 243.4C305.3 243.4 311.3 244.1 316 244.6C320.7 245.1 325.2 245.7 328 246.6C330.8 247.5 332.2 249.4 333 250" stroke-width="5.4"/><path d="M237 253.6Q249 257 261 253" stroke-width="6.4"/><path d="M158.6 253.7L167 254M331.5 247.8Q340 247 349 248.5" stroke-width="6"/></svg>
         <div class="beat on">
           <h1>Strategy mein creative ka tadka.</h1>
           <p class="who"><b>Karan Devaria.</b> A copywriter who became a strategist, based in Mumbai. I’ve worked on 40+ brands, including Sony Music, AMD and Bigg Boss.</p>
@@ -677,26 +709,22 @@
   "use strict";
   var isBoringMode = false; /* becomes true when the loading page lifts, which starts the animations */
   var brands = [{"name": "AMD India", "work": "Creator-led tech storytelling & performance marketing campaigns."}, {"name": "Amrit Cement", "work": "Regional brand copy & digital campaign communication."}, {"name": "Axis Mutual Fund", "work": "Investor-friendly financial copy & digital campaigns."}, {"name": "Bajaj Finserv", "work": "Performance & brand copy simplifying financial products."}, {"name": "Bandhan Bank", "work": "Gen Z brand positioning & social campaign concepts."}, {"name": "Bigg Boss OTT 3", "work": "Real-time social copy & snackable engagement between episodes."}, {"name": "Billabong High", "work": "Education brand communication & admissions copy."}, {"name": "Binance", "work": "Crypto awareness copy & digital campaign narratives."}, {"name": "Brahmastra", "work": "Cultural movie launch campaign & blockbuster social copy."}, {"name": "Canon", "work": "Visual storytelling copy & creator-focused campaign hooks."}, {"name": "CFA", "work": "Pitch-winning brand strategy making finance culturally relevant."}, {"name": "Crossword", "work": "Book-lover social copy & retail campaign storytelling."}, {"name": "Dish TV", "work": "Entertainment-first social copy & topical campaign hooks."}, {"name": "Disney", "work": "Pop-culture storytelling & digital fan engagement copy."}, {"name": "Disney+ Hotstar", "work": "Show launch hooks, memes & binge-worthy social copy."}, {"name": "DIZO", "work": "Tech-lifestyle product launch copy & youth social campaigns."}, {"name": "Dr. Batra's", "work": "Consumer-first healthcare copy & digital lead campaigns."}, {"name": "Fareportal", "work": "Pitch-winning marketing strategy across the travel journey."}, {"name": "HubbleHox", "work": "Multi-channel copy & performance marketing for ed-tech."}, {"name": "ICICI", "work": "Trust-driven banking copy & digital campaign communication."}, {"name": "ITC", "work": "FMCG brand storytelling & multi-format digital copy."}, {"name": "Jain Online", "work": "Higher-ed admissions copy & performance campaign narratives."}, {"name": "JioCinema", "work": "High-velocity entertainment copy & mass digital campaigns."}, {"name": "KBC", "work": "Nostalgia-driven social hooks & interactive audience copy."}, {"name": "Kellogg's", "work": "Playful morning-routine copy & FMCG social storytelling."}, {"name": "Kohler", "work": "Design-led luxury copy & aspirational brand narratives."}, {"name": "Lighthouse Learning", "work": "K-12 education positioning & parent-focused copy."}, {"name": "Mirzapur", "work": "Edgy, dialogue-driven fandom copy & launch buzz."}, {"name": "ONE VASCO", "work": "Travel-tech brand copy simplifying visa journeys."}, {"name": "Parul University", "work": "Pitch-winning creative & copy strategy for aspirational youth."}, {"name": "Piramal", "work": "Brand storytelling & high-consideration digital copy."}, {"name": "Realme", "work": "Youth-first smartphone launch copy & hype campaigns."}, {"name": "redBus", "work": "Pitch-winning campaign turning bus travel into a branded experience."}, {"name": "SkyDecor", "work": "Interior & lifestyle brand copy for modern spaces."}, {"name": "Sony Music India", "work": "Artist-led launch campaigns & scroll-stopping music copy."}, {"name": "Spotify", "work": "Culture-first playlist copy & music fandom storytelling."}, {"name": "Unicorn", "work": "Apple-ecosystem retail copy & tech launch campaigns."}];
-  /* ---------- light and dark ---------- */
-  var proDark = false, proDarkManual = false, proThemeBtn = document.getElementById('proThemeBtn');
-  var darkMq = window.matchMedia('(prefers-color-scheme: dark)');
+  /* ---------- light and dark: dark unless the visitor picked light ---------- */
+  var proDark = true, proThemeBtn = document.getElementById('proThemeBtn');
   function applyProDark(on){
     proDark = !!on;
     document.documentElement.classList.toggle('pro-dark', proDark);
     proThemeBtn.setAttribute('aria-checked', proDark);
-    var tint = document.querySelector('meta[name=theme-color]'); if (tint && document.documentElement.classList.contains('boring-mode')) { tint.content = proDark ? '#000000' : '#EFEFEF'; if (window.name === 'kd-phone') window.parent.postMessage({ tint:tint.content }, '*'); }
+    var tint = document.querySelector('meta[name=theme-color]'); if (tint && document.documentElement.classList.contains('boring-mode')) { tint.content = proDark ? '#000000' : '#FFFFFF'; if (window.name === 'kd-phone') window.parent.postMessage({ tint:tint.content }, '*'); }
     document.dispatchEvent(new Event('themechange'));
   }
   (function(){
     var saved = null;
     try { saved = localStorage.getItem('karanTheme'); } catch (e) {}
-    if (saved) proDarkManual = true;
-    applyProDark(saved ? saved === 'dark' : darkMq.matches);
-    if (darkMq.addEventListener) darkMq.addEventListener('change', function(e){ if (!proDarkManual) applyProDark(e.matches); });
+    applyProDark(saved !== 'light');
   })();
   proThemeBtn.addEventListener('click', function(){
     var next = !proDark, r = proThemeBtn.getBoundingClientRect();
-    proDarkManual = true;
     try { localStorage.setItem('karanTheme', next ? 'dark' : 'light'); } catch (e) {}
     document.documentElement.style.setProperty('--tx', Math.round(r.left + r.width / 2) + 'px');
     if (document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(function(){ applyProDark(next); });
@@ -731,7 +759,7 @@
     Seeds.prototype.alloc = function(n){
       var k = ['x','y','vx','vy','r','tx','ty','tr','heat','k'], self = this;
       k.forEach(function(p){ self[p] = new Float32Array(n); });
-      this.n = n;
+      this.n = n; this.on = new Uint8Array(n); /* seeds that stay in the accent colour */
       for (var i = 0; i < n; i++) this.k[i] = 0.014 + Math.random() * 0.022;
     };
     /* pts: [x,y,r, x,y,r ...] sorted by x so neighbours stay neighbours between shapes */
@@ -739,7 +767,7 @@
       var m = pts.length / 3, n = this.n, i, j;
       for (i = 0; i < n; i++){
         j = Math.min(m - 1, Math.floor(i * m / n)) * 3;
-        this.tx[i] = pts[j]; this.ty[i] = pts[j+1];
+        this.tx[i] = pts[j]; this.ty[i] = pts[j+1]; this.on[i] = pts.on && !proDark && pts.on(pts[j], pts[j+1]) ? 1 : 0;
         this.tr[i] = (m < n && i && Math.floor((i-1) * m / n) * 3 === j) ? 0 : pts[j+2];
         if (kick && !calm){ this.vy[i] -= Math.random() * kick; this.vx[i] += (Math.random() - 0.5) * kick; this.heat[i] = Math.random(); }
       }
@@ -781,21 +809,23 @@
       for (var i = 0; i < this.n; i++){
         vx[i] = (vx[i] + (tx[i] - x[i]) * k[i]) * 0.86;
         vy[i] = (vy[i] + (ty[i] - y[i]) * k[i]) * 0.86;
-        x[i] += vx[i]; y[i] += vy[i]; r[i] += (tr[i] - r[i]) * 0.09; h[i] *= 0.962;
+        x[i] += vx[i]; y[i] += vy[i]; r[i] += (tr[i] - r[i]) * 0.09; h[i] *= 0.94;
         e += Math.abs(vx[i]) + Math.abs(vy[i]) + (h[i] > 0.12 ? 0.1 : 0);
       }
+      if (this.ready && e / this.n < 1.1){ var go = this.ready; this.ready = null; go(); } /* the face has formed */
       this.draw();
       this.idle = e / this.n < 0.012 ? this.idle + 1 : 0;
       if (this.live && this.idle < 20) this.raf = requestAnimationFrame(this.tick);
     };
+    var RED = function(){ return proDark ? '#D71921' : '#E8180F'; };
     Seeds.prototype.draw = function(){
-      var c = this.cx, n = this.n, x=this.x, y=this.y, r=this.r, h=this.heat, pass, i, q;
+      var c = this.cx, n = this.n, x=this.x, y=this.y, r=this.r, h=this.heat, on=this.on, pass, i, q;
       c.clearRect(0, 0, this.w, this.h);
       for (pass = 0; pass < 2; pass++){
         c.fillStyle = pass ? this.hot : this.cool;
         c.beginPath(); q = 0;
         for (i = 0; i < n; i++){
-          if ((h[i] > 0.12) !== !!pass || r[i] < 0.25) continue;
+          if ((h[i] > 0.12 || on[i] === 1) !== !!pass || r[i] < 0.25) continue;
           var R = r[i] * (1 + h[i] * 0.35);
           c.moveTo(x[i] + R, y[i]); c.arc(x[i], y[i], R, 0, 6.2832);
           if (++q > 400){ c.fill(); c.beginPath(); q = 0; }
@@ -823,15 +853,24 @@
     /* pops under the pointer; a click or tap pops harder */
     function touchable(el, field, R){
       function at(e){ var b = field.cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; }
-      el.addEventListener('pointermove', function(e){ var p = at(e); field.pop(p[0], p[1], R, 3.2); }, { passive:true });
-      el.addEventListener('pointerdown', function(e){ var p = at(e); field.pop(p[0], p[1], R * 2.1, 13); }, { passive:true });
+      var last = null;
+      /* a thin line of seeds, joined up so a quick stroke leaves no gaps */
+      el.addEventListener('pointermove', function(e){
+        var p = at(e), q = last || p, far = Math.hypot(p[0] - q[0], p[1] - q[1]), n = Math.min(10, Math.ceil(far / R) || 1);
+        for (var i = 1; i <= n; i++) field.pop(q[0] + (p[0] - q[0]) * i / n, q[1] + (p[1] - q[1]) * i / n, R, 2.2);
+        last = p;
+      }, { passive:true });
+      el.addEventListener('pointerleave', function(){ last = null; });
+      el.addEventListener('pointerdown', function(e){ var p = last = at(e); field.pop(p[0], p[1], R * 3.4, 11); }, { passive:true });
     }
 
     /* ---------- hero ---------- */
     var stage = $('pro-overview'), hero = new Seeds($('seedStage'), '#fff', '#D71921');
-    var beats = [].slice.call(stage.querySelectorAll('.beat')), shapes = [], beat = 0, phone = false, trio = stage.querySelector('.trio'), photo = new Image(), heroReady = false;
+    var beats = [].slice.call(stage.querySelectorAll('.beat')), shapes = [], beat = 0, phone = false, trio = stage.querySelector('.trio'), specs = stage.querySelector('.specs'), photo = new Image(), heroReady = false;
 
     function sortX(f){ var p = []; for (var i = 0; i < f.length; i += 3) p.push([f[i], f[i+1], f[i+2]]); p.sort(function(a, b){ return a[0] - b[0]; }); return [].concat.apply([], p); }
+    var LENSES = 'M166 254C167.2 251.2 170.8 251.8 174 251C177.2 250.2 180.7 249.6 185 249C189.3 248.4 194.7 247.7 200 247.6C205.3 247.5 211.8 248.0 217 248.6C222.2 249.2 227.5 249.9 231 251C234.5 252.1 237.0 252.5 238 255C239.0 257.5 237.8 261.8 237 266C236.2 270.2 234.8 276.1 233 280C231.2 283.9 228.8 287.3 226 289.5C223.2 291.7 220.0 292.5 216 293.4C212.0 294.3 206.7 294.9 202 295C197.3 295.1 192.2 294.5 188 293.8C183.8 293.1 180.1 293.1 177 291C173.9 288.9 171.2 284.8 169.5 281C167.8 277.2 167.2 272.5 166.6 268C166.0 263.5 164.8 256.8 166 254ZM260 254C261.3 250.4 266.0 250.0 270 248.4C274.0 246.8 279.0 245.2 284 244.4C289.0 243.6 294.7 243.4 300 243.4C305.3 243.4 311.3 244.1 316 244.6C320.7 245.1 325.1 245.6 328 246.6C330.9 247.6 332.6 247.8 333.4 250.5C334.2 253.2 333.6 258.4 333 263C332.4 267.6 331.5 274.1 330 278C328.5 281.9 326.7 284.3 324 286.4C321.3 288.5 318.0 289.6 314 290.6C310.0 291.6 304.3 292.3 300 292.6C295.7 292.9 292.0 293.0 288 292.6C284.0 292.2 279.4 291.6 276 290C272.6 288.4 269.8 286.3 267.5 283C265.2 279.7 263.6 274.8 262.4 270C261.1 265.2 258.7 257.6 260 254Z', RIMS = 'M166.6 255C167.8 254.3 170.9 252.0 174 251C177.1 250.0 180.7 249.6 185 249C189.3 248.4 194.7 247.7 200 247.6C205.3 247.5 211.8 248.0 217 248.6C222.2 249.2 227.5 250.0 231 251C234.5 252.0 236.8 253.8 238 254.4M260.4 253.6C262.0 252.7 266.1 249.9 270 248.4C273.9 246.9 279.0 245.2 284 244.4C289.0 243.6 294.7 243.4 300 243.4C305.3 243.4 311.3 244.1 316 244.6C320.7 245.1 325.2 245.7 328 246.6C330.8 247.5 332.2 249.4 333 250M237 253.6Q249 257 261 253M158.6 253.7L167 254M331.5 247.8Q340 247 349 248.5'; /* traced from the photo, in its own 520 x 613 space */
+    /* the + and the ₹ are the red part of each number in the white theme */
     function wordShape(txt, area, cols){
       var c = sheet(area.w, area.h), g = c.getContext('2d'), fs = area.h;
       g.font = '800 100px "KD Sans", Helvetica, Arial, sans-serif';
@@ -839,12 +878,15 @@
       g.font = '800 ' + fs + 'px "KD Sans", Helvetica, Arial, sans-serif';
       g.textAlign = 'center'; g.textBaseline = 'alphabetic';
       g.fillText(txt, area.w / 2, area.h / 2 + fs * 0.36);
-      return sample(c, area, area.w / cols, function(l, a){ return a > 0.5 ? 0.84 : 0; });
+      var pts = sample(c, area, area.w / cols, function(l, a){ return a > 0.5 ? 0.84 : 0; }), half = g.measureText(txt).width / 2, mid = area.x + area.w / 2, rupee = txt[0] === '₹', cut = rupee ? mid - half + g.measureText('₹').width : mid + half - g.measureText('+').width;
+      pts.on = function(x, y){ return y > area.y && y < area.y + area.h && (rupee ? x < cut : x > cut); };
+      return pts;
     }
 
+    function wear(){ specs.classList.toggle('worn', heroReady && beat === 0 && !proDark && !hero.ready); }
     function layHero(fresh, ease){
       hero.size();
-      hero.cool = proDark ? '#fff' : '#000';
+      hero.cool = proDark ? '#fff' : '#000'; hero.hot = RED();
       var W = hero.w, H = hero.h, small = window.matchMedia('(max-width:768px), (max-width:1100px) and (orientation:portrait)').matches, ph, box, area, step;
       if (small){
         ph = Math.min(H * 0.56, Math.max(H * 0.34, H - 372)); box = { w: ph * 520/613, h: ph }; box.x = (W - box.w) / 2; box.y = 40;
@@ -854,43 +896,56 @@
         box.x = Math.min(W - box.w - W * 0.02, W * 0.52); box.y = H - ph;
         area = { x: W * 0.53, y: H * 0.13, w: W * 0.43, h: H * 0.74 };
       }
-      step = box.w / (small ? 88 : 128);
+      step = box.w / (proDark ? (small ? 88 : 128) : (small ? 104 : 144)); /* ink on white needs finer dots to hold the face */
       var c = sheet(520, 613), g = c.getContext('2d');
       g.imageSmoothingQuality = 'high'; g.drawImage(photo, 0, 0, 520, 613);
-      shapes[0] = sample(c, box, step, function(l, a){
+      function tone(l, a){
         if (a < 0.5) return 0;
-        l = proDark ? Math.max(0, l - 0.08) * 1.22 : Math.max(0, 0.86 - l) * 1.12; /* ink on light, light on dark */
+        if (!proDark){ l = Math.pow(1 - l, 1.25); return l < 0.07 ? 0 : Math.min(0.96, l * 1.02); } /* ink on white: dark parts get big dots */
+        l = Math.max(0, l - 0.08) * 1.22;
         return Math.min(0.97, 0.13 + Math.pow(l, 1.05));
-      });
+      }
+      specs.style.cssText = 'left:' + box.x + 'px;top:' + box.y + 'px;width:' + box.w + 'px;height:' + box.h + 'px';
+      if (proDark) shapes[0] = sample(c, box, step, tone);
+      else {
+        /* white theme: real red frames sit on the face, and through the lenses the picture comes into focus (finer dots) */
+        var eyes2 = sheet(520, 613), eg = eyes2.getContext('2d'), glass = new Path2D(LENSES), rims = new Path2D(RIMS);
+        eg.drawImage(c, 0, 0); eg.globalCompositeOperation = 'destination-in'; eg.fill(glass);
+        g.globalCompositeOperation = 'destination-out'; g.fill(glass);
+        [g, eg].forEach(function(k){ k.globalCompositeOperation = 'destination-out'; k.lineJoin = k.lineCap = 'round'; k.lineWidth = 6.6; k.stroke(glass); k.lineWidth = 8.6; k.stroke(rims); });
+        shapes[0] = sortX(sample(c, box, step, tone).concat(sample(eyes2, box, step * (small ? 0.6 : 0.5), function(l, a){ return a < 0.5 || l > 0.93 ? 0 : Math.min(1, Math.pow(1 - l, 0.95) * 1.22); })));
+      }
       var n = shapes[0].length / 3;
       phone = small; stage.classList.toggle('three', small);
       if (small){
-        var all = []; [].forEach.call(trio.children, function(row, i){ all = all.concat(wordShape(['40+', '20+', '₹50L'][i], { x: W * 0.055, y: row.offsetTop + trio.offsetTop + 4, w: W * 0.47, h: row.offsetHeight - 8 }, 30)); });
-        shapes = [shapes[0], sortX(all)]; beat = Math.min(beat, 1);
+        var all = [], signs = []; [].forEach.call(trio.children, function(row, i){ var w = wordShape(['40+', '20+', '₹50L'][i], { x: W * 0.055, y: row.offsetTop + trio.offsetTop + 4, w: W * 0.47, h: row.offsetHeight - 8 }, 30); signs.push(w.on); all = all.concat(w); });
+        shapes = [shapes[0], sortX(all)]; shapes[1].on = function(x, y){ return signs.some(function(f){ return f(x, y); }); }; beat = Math.min(beat, 1);
       } else ['40+', '20+', '₹50L'].forEach(function(t, i){ shapes[i + 1] = wordShape(t, area, 52); });
       if (hero.n !== n) { hero.alloc(n); fresh = true; if (small) for (var q = 0; q < n; q++) hero.k[q] *= 1.8; } /* settle quicker on a phone */
       hero.aim(shapes[beat], 0);
       if (fresh && !calm) hero.heap(); else if (!ease || calm) hero.settle();
-      hero.wake();
+      hero.wake(); if (fresh && !calm){ specs.classList.remove('worn'); hero.ready = wear; } else wear();
     }
 
     function dock(){ var c = $('pro-contact').getBoundingClientRect().top; $('dock').classList.toggle('on', stage.getBoundingClientRect().bottom < window.innerHeight * 0.7 && c > window.innerHeight * 0.75); }
+    var bar = document.querySelector('.bar');
     function onScroll(){
       if (!isBoringMode) return;
       var b = stage.getBoundingClientRect(), run = b.height - window.innerHeight;
       var t = Math.max(0, Math.min(0.999, -b.top / run)), next = phone ? (t < 0.3 ? 0 : 1) : t < 0.16 ? 0 : t < 0.46 ? 1 : t < 0.76 ? 2 : 3;
-      stage.classList.toggle('moved', -b.top > 60);
+      stage.classList.toggle('moved', -b.top > 60); bar.classList.toggle('over', b.bottom > 56);
       if (next !== beat){
         beat = next;
         beats.forEach(function(el, i){ el.classList.toggle('on', i === beat && !(phone && i)); }); trio.classList.toggle('on', phone && beat === 1);
-        if (heroReady) hero.aim(shapes[beat], 9);
+        if (heroReady) hero.aim(shapes[beat], 9); wear();
       }
       lightQuote(); markNav(); dock();
     }
-    touchable(stage, hero, 46);
+    touchable(stage, hero, 15);
 
     /* now and then one seed cracks on its own, as they do in hot oil */
     setInterval(function(){
+      if (!proDark && beat === 0) return; /* nothing should compete with the red glasses */
       if (!hero.live || !hero.n || calm || document.hidden || (phone && Math.random() < 0.6)) return;
       var i = Math.random() * hero.n | 0;
       hero.pop(hero.x[i], hero.y[i], 11, 8);
@@ -936,12 +991,12 @@
 
     var pics = [].slice.call(document.querySelectorAll('.tile,.shot,.shotme')).map(function(el){
       var f = new Seeds(el.querySelector('canvas'), '#000', '#D71921');
-      f.el = el; touchable(el, f, 34);
+      f.el = el; touchable(el, f, 13);
       return f;
     });
     function tint(f){
-      if (f.el.classList.contains('shotme')){ f.cool = '#A30F17'; f.hot = '#fff'; return; }
-      f.cool = getComputedStyle(f.el).color; f.hot = f.el.classList.contains('t-red') ? '#000' : '#D71921';
+      if (f.el.classList.contains('shotme')){ f.cool = proDark ? '#A30F17' : 'rgba(0,0,0,.26)'; f.hot = '#fff'; return; }
+      var cs = getComputedStyle(f.el); f.cool = (!proDark && cs.getPropertyValue('--art').trim()) || cs.color; f.hot = f.el.classList.contains('t-red') ? '#000' : proDark ? '#D71921' : f.cool === '#E8180F' ? cs.color : '#E8180F'; /* white theme: red art flashes in the text colour, the rest flashes red */
     }
     /* behind the photo: a print-style halftone, clear around him and heavier towards the edges */
     function halo(f){
@@ -975,14 +1030,28 @@
       list.forEach(function(en){
         if (en.target === stage){ hero.run(en.isIntersecting && isBoringMode); return; }
         var f = pics.filter(function(q){ return q.el === en.target; })[0];
-        if (en.isIntersecting && !f.laid) layPic(f, true);
-        f.run(en.isIntersecting);
+        /* every time a picture comes into view it builds itself again */
+        if (!en.isIntersecting){ f.run(false); if (f.laid && !calm){ f.heap(); f.draw(); } return; }
+        if (!f.laid) layPic(f, true);
+        if (en.intersectionRatio >= 0.15 || calm) f.run(true);
       });
-    }, { threshold:0.15 });
+    }, { threshold:[0, 0.15] });
 
     /* drawings far off screen are hidden, so a phone does not carry them while you scroll */
     var near = new IntersectionObserver(function(list){ list.forEach(function(en){ en.target.querySelector('canvas').style.visibility = en.isIntersecting ? '' : 'hidden'; }); }, { rootMargin:'250px 60px' });
     [stage].concat(pics.map(function(f){ return f.el; })).forEach(function(el){ near.observe(el); });
+
+    /* ---------- logo strip: drifts by itself, and every scroll pushes it along (up pushes it back) ---------- */
+    (function(){
+      var row = document.querySelector('.logos div'), drift = row && row.getAnimations && row.getAnimations()[0], push = 0, rate = 1, lastY = window.scrollY, raf = 0;
+      if (!drift || calm) return;
+      drift.currentTime = 7.5e6; /* far from the start, so it can also run backwards */
+      function ease(){ raf = 0; push *= 0.94; rate += (1 + push - rate) * 0.08; drift.playbackRate = rate; if (Math.abs(push) > 0.02 || Math.abs(rate - 1) > 0.02) raf = requestAnimationFrame(ease); else drift.playbackRate = rate = 1; }
+      window.addEventListener('scroll', function(){
+        var y = window.scrollY, dy = y - lastY; lastY = y; if (!isBoringMode || Math.abs(dy) > 900) return;
+        push = Math.max(-9, Math.min(9, push + dy * 0.035)); if (!raf) raf = requestAnimationFrame(ease);
+      }, { passive:true });
+    })();
 
     /* ---------- quote fills as you read down ---------- */
     var quote = $('quote'), words = [];
